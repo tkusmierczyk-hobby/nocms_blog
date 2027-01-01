@@ -282,7 +282,7 @@ function format_labels_html($entry) {
     $labels_html = "";
     foreach ($entry["labels"] as $label) {   
         $color = string2color($label);                   
-        $query = query(["labels"=>$label]);
+        $query = query(["labels"=>$label], ["page"]);
         $labels_html = $labels_html."<a class='label entryLabel' style='color: $color; border-color: $color;' href='?$query'>$label</a>\n";
     }
     return $labels_html;
