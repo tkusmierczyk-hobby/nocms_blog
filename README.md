@@ -33,4 +33,5 @@ Look and feel is chosen in [style.css](style.css), which imports either [style_m
  * [show.php](show.php) - displays entries (invoked from `ENTRY_FORMAT` in [index.php](index.php) -- optional)
  * [template_entry_index.html](template_entry_index.html) - HTML template used to render content stored in folders
  * [template_entry_standalone.html](template_entry_standalone.html) - HTML template used to render standalone content
+ * [gallery_entry_index.php](gallery_entry_index.php) - optional JPEG gallery: copy it as `index.php` into a folder with images, directly in [entries/](entries) (requires PHP >= 7.4 with `gd`; `exif` is used to rotate photos and `posix` to cache thumbnails)
  * [logo.png](logo.png) - default logo
