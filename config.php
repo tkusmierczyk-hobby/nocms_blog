@@ -55,7 +55,7 @@ $ENTRY_FORMAT = "
 // <div class='entryHeader'>
 // <span class='entryDate'>@time</span>        
 // <a href='@url' class='entryLink'>
-// <img src='@path' class='entryImg' alt='[CLICK TO PLAY]'/>
+// <img src='@url'class='entryImg' alt='[CLICK TO PLAY]'/>
 // </a>
 // </div> 
 // @icon_html @abstract_html 
