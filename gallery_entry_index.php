@@ -198,6 +198,7 @@ $h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBST
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= $h($title) ?> · <?= $n ?> JPEGs</title>
 <link rel="stylesheet" type="text/css" href="../../style.css">
+<script src="../../actions.js"></script>
 <style>
   header, .empty { padding: 0 16px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
