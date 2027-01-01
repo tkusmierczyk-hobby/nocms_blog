@@ -82,7 +82,8 @@ if ($SHOW_LABELS_PANEL) {
 echo("<article>\n");
 echo($HEADER."\n");
 foreach ($entries as $entry) {
-    echo(format_fields($ENTRY_FORMAT, $entry)); 
+    foreach ($SHOWN_ENRICHERS as $field_name => $enricher) $entry[$field_name] = $enricher($entry);
+    echo(format_fields($ENTRY_FORMAT, $entry));
 }
 echo("</article>\n");
 #------------------------------------------
@@ -269,12 +270,32 @@ function retrieve_abstract_html($entry) {
     /** Returns abstract_html if available for an entry. */
     global $ABSTRACT_READ_MORE_TEXT;
     global $ABSTRACT_HREF;
+    global $ABSTRACT_WORDS;
     $abstract = $entry["path"]."/abstract.html";
+    $md = is_dir($entry["path"])? $entry["path"]."/main.md": $entry["path"];
+    $abstract_text = null;
     if (file_exists($abstract)) {
         $abstract_text = file_get_contents($abstract);
-        return "$abstract_text\n <a href='".format_fields($ABSTRACT_HREF, $entry)."' class='readmoreLink'>$ABSTRACT_READ_MORE_TEXT</a> <br />\n";
+    } else if (get($ABSTRACT_WORDS, 0)>0 && substr($md, -3)==".md" && file_exists($md)) {
+        $abstract_text = md_abstract($md, $ABSTRACT_WORDS);
     }
-    return "";
+    if (is_null($abstract_text)) return "";
+    return "$abstract_text\n <a href='".format_fields($ABSTRACT_HREF, $entry)."' class='readmoreLink'>$ABSTRACT_READ_MORE_TEXT</a> <br />\n";
+}
+
+
+function md_abstract($path, $words) {
+    /** Returns the first $words words of the first text paragraph of an MD file (null if none). */
+    require_once 'parsedown.php';
+    $md = file_get_contents($path, false, null, 0, 5000); # the beginning is enough
+    preg_match_all('/<p>(.*?)<\/p>/s', (new Parsedown())->text($md), $paragraphs);
+    foreach ($paragraphs[1] as $text) {
+        $text = trim(strip_tags($text));
+        if ($text=="") continue; # e.g. only an image
+        $all = preg_split('/\s+/', $text);
+        return implode(" ", array_slice($all, 0, $words)).(count($all)>$words? "…": "");
+    }
+    return null;
 }
 
 

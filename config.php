@@ -9,8 +9,12 @@ $ENRICHERS = [
               "timestamp" => "parse_date", "time" => "timestamp_html1", # use time parsed from file name 
             //   "timestamp" => "retrieve_mtime", "time" => "timestamp_html2", # uncomment to use mtime 
               "labels" => "parse_labels", "labels_html" => "format_labels_html",  # comment out if not using labels (PHP7); leave it anyways for PHP8
-              "title_html" => "format_title_html", 
-              "icon_html" => "retrieve_icon_html", 
+              "title_html" => "format_title_html"
+            ];
+
+# like $ENRICHERS but applied only to the entries shown on the current page (can't be used for sorting or filtering)
+$SHOWN_ENRICHERS = [
+              "icon_html" => "retrieve_icon_html",
               "abstract_html" => "retrieve_abstract_html"
             ];
 
@@ -64,6 +68,7 @@ $ENTRY_FORMAT = "
 $TITLE_REPLACE = ['_' => ' ', '.html' => '', '.php' => '', '.md' => '']; # parsing of file names to get entry titles
 $ABSTRACT_READ_MORE_TEXT = "(read&nbsp;more)";
 $ABSTRACT_HREF = "show.php?path=@url";
+$ABSTRACT_WORDS = 40; # if there is no abstract.html, show that many words of the first paragraph of the MD file (0 = off)
 
 $SHOW_LABELS_PANEL = true;
 $EMPTY_LABEL = "?";
