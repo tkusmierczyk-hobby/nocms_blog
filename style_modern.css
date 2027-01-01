@@ -15,7 +15,8 @@
 
 body {
     margin: auto;
-    margin-top: 150px; /* room for the logo */
+    --logo-height: min(140px, 16vw); /* the most space the logo may take; 16vw: height/width of logo.png */
+    margin-top: calc(var(--logo-height) + 10px); /* room for the logo */
     padding: 15px;
 
     max-width: 920px;
@@ -25,18 +26,20 @@ body {
     font-size: 16px;
     line-height: 1.6;
 
-    /* actions.js sets the same size/position on load; this avoids a flash before it runs */
     background-color: var(--bg);
-    background-image: url("logo.png");
-    background-repeat: no-repeat;
-    background-size: 920px 140px;
-    background-position: center top;
 }
 
-@media (max-width: 950px) {
-    body {
-        background-position: left top;
-    }
+/* logo: centered at the top, scaled (keeping proportions) to fit the box below */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--logo-height);
+    max-width: 920px;
+    margin: 0 auto;
+    background: url("logo.png") center top / contain no-repeat;
 }
 
 a {

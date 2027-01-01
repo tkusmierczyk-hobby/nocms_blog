@@ -29,7 +29,7 @@ Look and feel is chosen in [style.css](style.css), which imports either [style_m
  * [style.css](style.css) - selects one of the two stylesheets below
  * [style_modern.css](style_modern.css) - CSS feel-and-look specification
  * [style_classic.css](style_classic.css) - CSS feel-and-look specification (the original look)
- * [actions.js](actions.js) - JavasSript code used to adjust logo position and size (for small displays)
+ * [actions.js](actions.js) - JavaScript code used to unfold ranges of pages
  * [show.php](show.php) - displays entries (invoked from `ENTRY_FORMAT` in [index.php](index.php) -- optional)
  * [template_entry_index.html](template_entry_index.html) - HTML template used to render content stored in folders
  * [template_entry_standalone.html](template_entry_standalone.html) - HTML template used to render standalone content
