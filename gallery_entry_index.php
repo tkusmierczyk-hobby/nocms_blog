@@ -17,7 +17,7 @@ const IMAGE_DIR     = __DIR__;  // directory to scan; may lie outside the web ro
 const RECURSIVE     = false;    // true = include subdirectories
 const THUMB_SIZE    = 300;      // thumbnail edge in px (square, centre-cropped)
 const THUMB_QUALITY = 80;       // JPEG quality of thumbnails (0-100)
-define('CACHE_DIR', sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'gallery_thumbs');
+define('CACHE_DIR', sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'gallery_thumbs_' . getmyuid());
 
 // ------------------------------------------------------------------ helpers
 function base_dir(): string
@@ -86,6 +86,10 @@ function make_thumb(string $abs): ?string
     if (!function_exists('imagecreatefromjpeg')) {
         return null;
     }
+    // Decode one image at a time; the lock is released when $lock goes out of scope.
+    if ($lock = @fopen(__FILE__, 'r')) {
+        flock($lock, LOCK_EX);
+    }
     @ini_set('memory_limit', '512M'); // GD holds the full decoded bitmap (~4-5 bytes/pixel)
     $src = @imagecreatefromjpeg($abs);
     if ($src === false) {
@@ -134,17 +138,23 @@ function send_thumb(string $abs): void
     $key    = md5($abs . '|' . filemtime($abs) . '|' . filesize($abs) . '|' . THUMB_SIZE . '|' . THUMB_QUALITY);
     $cached = CACHE_DIR . DIRECTORY_SEPARATOR . $key . '.jpg';
 
-    $data = is_file($cached) ? file_get_contents($cached) : false;
+    if (!is_dir(CACHE_DIR)) {
+        @mkdir(CACHE_DIR, 0700, true);
+    }
+    // The temp directory is shared: use the cache only if this PHP user owns it.
+    $cacheOk = function_exists('posix_geteuid') && !is_link(CACHE_DIR)
+        && @fileowner(CACHE_DIR) === posix_geteuid();
+
+    $data = $cacheOk && is_file($cached) ? file_get_contents($cached) : false;
     if ($data === false) {
         $data = make_thumb($abs);
         if ($data === null) { // no GD, or a file GD cannot decode: serve the original
             send_original($abs);
             return;
         }
-        if (!is_dir(CACHE_DIR)) {
-            @mkdir(CACHE_DIR, 0775, true);
+        if ($cacheOk) {
+            @file_put_contents($cached, $data, LOCK_EX); // best effort; works without cache too
         }
-        @file_put_contents($cached, $data, LOCK_EX); // best effort; works without cache too
     }
     header('Content-Type: image/jpeg');
     header('Content-Length: ' . strlen($data));
