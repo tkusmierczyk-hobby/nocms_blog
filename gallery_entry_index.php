@@ -15,7 +15,7 @@ declare(strict_types=1);
 // ------------------------------------------------------------ configuration
 const IMAGE_DIR     = __DIR__;  // directory to scan; may lie outside the web root
 const RECURSIVE     = false;    // true = include subdirectories
-const THUMB_SIZE    = 300;      // thumbnail edge in px (square, centre-cropped)
+const THUMB_SIZE    = 600;     // thumbnail edge in px (square, centre-cropped)
 const THUMB_QUALITY = 80;       // JPEG quality of thumbnails (0-100)
 define('CACHE_DIR', sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'gallery_thumbs_' . getmyuid());
 
@@ -183,7 +183,12 @@ if (isset($_GET['img']) || isset($_GET['thumb'])) {
 // -------------------------------------------------------------------- page
 $files = list_jpegs();
 $n     = count($files);
-$title = basename(base_dir());
+// Folder name format: "yyyy-mm-dd [label] Some_title" (as parsed by the blog's index.php)
+$name   = basename(base_dir());
+$date   = preg_match('/\d{4}-\d\d-\d\d/', $name, $m) ? $m[0] : '';
+preg_match_all('/\[(.*?)\]/', $name, $m);
+$labels = $m[1];
+$title  = trim(str_replace([$date, '_'], ['', ' '], preg_replace('/\[.*?\]/', '', $name))) ?: $name;
 $h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 ?>
 <!doctype html>
@@ -192,15 +197,12 @@ $h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBST
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= $h($title) ?> · <?= $n ?> JPEGs</title>
+<link rel="stylesheet" type="text/css" href="../../style.css">
 <style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #111; color: #ccc; font: 14px/1.4 system-ui, sans-serif; }
-  header { padding: 12px 16px; font-weight: 600; }
-  .empty { padding: 0 16px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-          gap: 6px; padding: 0 16px 16px; }
-  .grid a { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #222; border-radius: 4px; }
+  header, .empty { padding: 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+          gap: 8px; padding: 0 16px 16px; }
+  .grid a { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #ececec; border-radius: 4px; }
   .grid img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .15s; }
   .grid a:hover img, .grid a:focus-visible img { transform: scale(1.05); }
   #lb { position: fixed; inset: 0; z-index: 10; display: none; align-items: center;
@@ -217,7 +219,15 @@ $h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBST
 </style>
 </head>
 <body>
-<header><?= $h($title) ?> · <?= $n ?> image<?= $n === 1 ? '' : 's' ?></header>
+<aside><a href="../../" class="returnBtn"></a></aside>
+<header>
+<h1><?= $h($title) ?></h1>
+<p><?= $date === '' ? '' : $date . ' · ' ?><?= $n ?> image<?= $n === 1 ? '' : 's' ?>
+<?php foreach ($labels as $label): ?>
+  <a class="label" href="../../?labels=<?= rawurlencode($label) ?>"><?= $h($label) ?></a>
+<?php endforeach; ?>
+</p>
+</header>
 
 <?php if ($n === 0): ?>
   <p class="empty">No JPEG files found.</p>
