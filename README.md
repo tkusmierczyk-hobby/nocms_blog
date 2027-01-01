@@ -7,7 +7,7 @@
  *  [HTML](https://en.wikipedia.org/wiki/HTML) and [MD](https://en.wikipedia.org/wiki/Markdown) support (fully-custom entries e.g. using php, can be used as well)
  * Label-based filtering (tags) 
  * Paging
- * Short abstract and content illustration can be used for folder-stored entries
+ * Short abstract (`abstract.html`) and content illustration (`icon.png`) can be used for folder-stored entries; without `abstract.html`, the abstract is taken from the first paragraph of the MD file (see `$ABSTRACT_WORDS` in [config.php](config.php))
  * [CSS](https://en.wikipedia.org/wiki/CSS)-controlled look and feel
  * Configurable formatting and sorting
  
