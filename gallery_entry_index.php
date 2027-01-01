@@ -219,6 +219,7 @@ $h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBST
 </style>
 </head>
 <body>
+<a href="../../" class="logoLink" aria-label="Main page"></a>
 <aside><a href="../../" class="returnBtn"></a></aside>
 <header>
 <h1><?= $h($title) ?></h1>

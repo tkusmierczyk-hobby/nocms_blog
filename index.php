@@ -10,6 +10,7 @@
 <title>NoCMS Blog</title>
 
 <body onload="onLoad()" onresize="onResize()">
+<a href="./" class="logoLink" aria-label="Main page"></a>
 
 <?php
 
