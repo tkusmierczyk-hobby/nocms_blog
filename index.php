@@ -7,7 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
 <link rel="stylesheet" type="text/css" href="style.css">
 <script src="actions.js"></script>
-<title>NoCMS Blog</title>
+<?php include 'config.php'; ?>
+<title><?php echo(htmlspecialchars($PAGE_TITLE)); ?></title>
 
 <body onload="onLoad()" onresize="onResize()">
 <a href="./" class="logoLink" aria-label="Main page"></a>
@@ -15,8 +16,6 @@
 <?php
 
 ###############################################################################
-
-include 'config.php';
 
 ###############################################################################
 ###############################################################################

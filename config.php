@@ -2,6 +2,9 @@
 ###############################################################################
 # Configuration:
 
+$PAGE_TITLE = "NoCMS blog"; # title shown in the browser's tab
+$SHOW_TITLE = $PAGE_TITLE; # the same for entries displayed by show.php
+
 $ENTRIES_DIR = './entries/'; # where to read list of entries (files and directories) from
 
 # list of functions applied to each entry to extract fields (e.g., path, url, title, title_html, labels_html, etc.)

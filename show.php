@@ -10,6 +10,14 @@ $TEMPLATE_STANDALONE = "template_entry_standalone.html";
 $TEMPLATE_DIR = "template_entry_index.html";
 $CONTENT_MARKER = "<!--PUT YOUR CONTENT HERE-->";
 $HEADER_MARKER = "<!--PUT YOUR HEADER CONTENT HERE-->";
+$TITLE_MARKER = "<!--PUT YOUR TITLE HERE-->";
+
+
+# FILL IN THE TITLE ($SHOW_TITLE from config.php) IN WHATEVER IS PRINTED BELOW
+include 'config.php';
+ob_start(function($html) use ($TITLE_MARKER, $SHOW_TITLE) {
+    return str_replace($TITLE_MARKER, htmlspecialchars($SHOW_TITLE), $html);
+});
 
 
 # IS PATH VALID? (it must exist and stay inside the directory of this script)
