@@ -1,4 +1,5 @@
 /* Look and feel: import exactly one of the stylesheets below. */
 
-@import url("style_modern.css"); 
+/* @import url("style_modern.css"); */
 /* @import url("style_classic.css"); */
+@import url("style_symbols.css");

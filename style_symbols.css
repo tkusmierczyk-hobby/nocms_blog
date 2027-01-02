@@ -1,0 +1,100 @@
+/* Variation of style_modern.css: symbols instead of text (language-independent) and everything slightly larger. */
+
+@import url("style_modern.css");
+
+/* ---------------------------------------------------------------------------
+   Size
+   ------------------------------------------------------------------------- */
+
+html {
+    font-size: 112.5%; /* scales everything given in rem */
+}
+
+body {
+    --logo-height: min(160px, 16vw);
+    max-width: 1040px;
+    font-size: 1rem;
+}
+
+body::before,
+.logoLink {
+    max-width: 1040px;
+}
+
+.label {
+    padding: 2px 12px;
+}
+
+.pageLink {
+    padding: 5px 12px;
+}
+
+.entryIcon {
+    max-height: 140px;
+}
+
+/* ---------------------------------------------------------------------------
+   Symbols
+   ------------------------------------------------------------------------- */
+
+.returnBtn {
+    padding: 6px 16px;
+    font-size: 1.4rem;
+    line-height: 1;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background-color: var(--chip);
+}
+
+.returnBtn:hover {
+    text-decoration: none;
+    color: var(--text);
+    background-color: #dedede;
+}
+
+.returnBtn:before {
+    content: "\2190"; /* left arrow */
+}
+
+.labelNavEnableAll,
+.labelNavDisableAll,
+.labelNavMatchAny,
+.labelNavMatchAll {
+    justify-content: center;
+    min-width: 1.5em;
+    font-size: 1rem;
+}
+
+.labelNavEnableAll:before {
+    content: "+";
+}
+
+.labelNavDisableAll:before {
+    content: "\00d7"; /* multiplication sign */
+}
+
+.labelNavMatchAny:before {
+    content: "\222a"; /* union: entries with any of the labels */
+}
+
+.labelNavMatchAll:before {
+    content: "\2229"; /* intersection: entries with all of the labels */
+}
+
+.pageLinkPrev:before {
+    content: "\2190"; /* left arrow */
+}
+
+.pageLinkNext:before {
+    content: "\2192"; /* right arrow */
+}
+
+/* hides the text set in config.php ($ABSTRACT_READ_MORE_TEXT) */
+.readmoreLink {
+    font-size: 0;
+}
+
+.readmoreLink:before {
+    content: "\00bb"; /* double angle quotation mark */
+    font-size: 1.3rem;
+}

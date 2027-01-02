@@ -18,7 +18,7 @@
 
 ## Configuration
 
-Look and feel is chosen in [style.css](style.css), which imports either [style_modern.css](style_modern.css) or [style_classic.css](style_classic.css) (comment out one, uncomment the other); the imported file can be edited to adjust the look further (and respective HTML templates if needed). Most of behavior can be adjusted by editing `Configuration` section of [index.php](index.php): The main logic works by parsing list of files and folders from which it creates a list of records `field_name => field_value`, e.g. url, path, timestamp etc. Then, the records are sorted, filtered by labels and used to format entries following `ENTRY_FORMAT`.  
+Look and feel is chosen in [style.css](style.css), which imports one of [style_modern.css](style_modern.css), [style_classic.css](style_classic.css) or [style_symbols.css](style_symbols.css) (uncomment one, comment out the others); the imported file can be edited to adjust the look further (and respective HTML templates if needed). Most of behavior can be adjusted by editing `Configuration` section of [index.php](index.php): The main logic works by parsing list of files and folders from which it creates a list of records `field_name => field_value`, e.g. url, path, timestamp etc. Then, the records are sorted, filtered by labels and used to format entries following `ENTRY_FORMAT`.  
 
 
 ## Files
@@ -26,9 +26,10 @@ Look and feel is chosen in [style.css](style.css), which imports either [style_m
  * [entries/](entries) - source directory where the entries are stored (see [samples](entries))
  * [index.php](index.php) - the main file enumerating entries
  * [config.php](config.php) - configuration of filtering, parsing and rendering
- * [style.css](style.css) - selects one of the two stylesheets below
+ * [style.css](style.css) - selects one of the three stylesheets below
  * [style_modern.css](style_modern.css) - CSS feel-and-look specification
  * [style_classic.css](style_classic.css) - CSS feel-and-look specification (the original look)
+ * [style_symbols.css](style_symbols.css) - variation of [style_modern.css](style_modern.css) with symbols instead of text and everything slightly larger
  * [actions.js](actions.js) - JavaScript code used to unfold ranges of pages and to return from an entry to the same page of the list
  * [show.php](show.php) - displays entries (invoked from `ENTRY_FORMAT` in [index.php](index.php) -- optional)
  * [template_entry_index.html](template_entry_index.html) - HTML template used to render content stored in folders
